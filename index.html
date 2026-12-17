@@ -568,6 +568,32 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
   .jz-seg button { transition: background var(--cds-dur-slow) var(--cds-ease-out), color var(--cds-dur-slow) var(--cds-ease-out); }
 }
 @media print { .jz-tablewrap { max-height: none; overflow: visible; } .jz-toolbar { display: none; } }
+
+/* Remaining schedule */
+.jz-sched-sum { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--cds-gap-md); }
+.jz-sched-list { display: flex; flex-direction: column; gap: 2px; }
+.jz-sched-month { font-size: var(--cds-font-size-caption); letter-spacing: 0.12em; text-transform: uppercase; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: 14px 12px 4px; }
+.jz-sched-month:first-child { padding-top: 0; }
+.jz-sched-row { display: grid; grid-template-columns: 112px 64px minmax(0, 1fr) auto; grid-template-areas: "date site opp time"; align-items: center; gap: 4px var(--cds-gap-md); padding: 10px 12px; border-radius: var(--cds-radius); font-size: var(--cds-font-size-body); }
+.jz-sched-row:nth-child(even of .jz-sched-row) { background: color-mix(in srgb, var(--color-fg) 5%, transparent); }
+.jz-sched-date { grid-area: date; font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.jz-sched-date .jz-sched-next { flex-basis: 100%; }
+.jz-sched-date b { font-weight: var(--cds-font-weight-medium); }
+.jz-sched-site { grid-area: site; justify-self: start; font-size: 11px; font-weight: var(--cds-font-weight-medium); letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; }
+.jz-sched-site.jz-home { color: var(--color-bg); background: var(--jz-accent); }
+.jz-sched-site.jz-away { color: var(--color-fg); background: transparent; box-shadow: inset 0 0 0 1.5px var(--color-fg-muted); }
+.jz-sched-opp { grid-area: opp; min-width: 0; }
+.jz-sched-opp .jz-sched-vs { color: var(--color-fg-muted); margin-right: 4px; }
+.jz-sched-opp .jz-sched-rec { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; margin-left: 6px; white-space: nowrap; }
+.jz-sched-time { grid-area: time; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.jz-sched-tag { display: inline-block; margin-left: 0; font-size: 10px; font-weight: var(--cds-font-weight-medium); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-warn); border: 1px solid color-mix(in srgb, var(--color-warn) 50%, transparent); border-radius: 99px; padding: 1px 6px; vertical-align: 1px; white-space: nowrap; }
+.jz-sched-row.jz-next { background: color-mix(in srgb, var(--jz-accent) 14%, transparent) !important; box-shadow: inset 4px 0 0 var(--jz-accent); }
+.jz-sched-next { font-size: 10px; font-weight: var(--cds-font-weight-medium); letter-spacing: 0.08em; text-transform: uppercase; color: var(--jz-accent); display: block; }
+.jz-sched-empty { color: var(--color-fg-muted); padding: 8px 12px; }
+.jz-sched-note { margin-top: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+@media (max-width: 560px) {
+  .jz-sched-row { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "date date time" "site opp opp"; row-gap: 6px; }
+}
 </style>
 
 <div class="jz">
@@ -821,6 +847,19 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
       <dt>—</dt><dd>No attempts, so no percentage</dd>
     </dl>
   </details>
+
+  <section class="jz-card jz-sec" id="schedule" data-embeddable data-sec="4">
+    <div class="jz-sechead">
+      <div>
+        <div class="jz-secnum" aria-hidden="true">05</div>
+        <h2 class="jz-h2">Remaining schedule</h2>
+        <p class="jz-sub">Every game left this season. Start times are in your time zone; opponent records are current.</p>
+      </div>
+    
+        <button type="button" class="jz-collapse" aria-expanded="true" aria-label="Collapse this section"><span class="jz-collapse-ic" aria-hidden="true">▾</span><span class="jz-collapse-t jz-ct-c">Collapse</span><span class="jz-collapse-t jz-ct-e">Expand</span></button>
+      </div>
+    <div class="jz-sched" data-draw="sched" data-source="teamsched leaguevals"></div>
+  </section>
   </section>
   <section class="jz-tab" id="league" role="tabpanel" aria-labelledby="tab-league" hidden>
     <section class="jz-card jz-sec" id="league-chart" data-embeddable data-sec="0">
@@ -2651,6 +2690,95 @@ window.jzPlayerDraws = ['roster', 'pstat', 'pinit', 'pposname', 'pbar', 'pshbar'
     });
   }
 })();
+</script>
+
+<script>
+// Remaining schedule: one row per team per game, from the league schedule
+dash.calc('teamsched', {
+  inputs: ['schedule'],
+  title: 'Remaining games by team',
+  description: 'Each unplayed game listed once for the home team and once for the road team, with the start time in Eastern time.',
+  fn: (games) => {
+    const out = [];
+    for (const g of games) {
+      if (!g.Date || !g.Away || !g.Home) continue;
+      out.push({ Team: g.Home, Date: g.Date, StartET: g.StartET, Site: 'Home', Opponent: g.Away });
+      out.push({ Team: g.Away, Date: g.Date, StartET: g.StartET, Site: 'Away', Opponent: g.Home });
+    }
+    out.sort((a, b) => (a.Date + (a.StartET || '')).localeCompare(b.Date + (b.StartET || '')));
+    return out;
+  },
+});
+// Eastern date + time -> a real moment, so it can be shown in the viewer's own time zone
+window.jzETtoDate = (d, t) => {
+  const [y, m, da] = d.split('-').map(Number);
+  const [h, mi] = (t || '19:00').split(':').map(Number);
+  const want = Date.UTC(y, m - 1, da, h, mi);
+  let guess = want + 5 * 3600e3;
+  for (let i = 0; i < 2; i++) {
+    const p = {};
+    for (const x of new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(new Date(guess))) p[x.type] = +x.value;
+    const got = Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute);
+    guess += want - got;
+  }
+  return new Date(guess);
+};
+window.jz.schedAll = false;
+dash.draw('sched', (el) => {
+  const d = dash.data('teamsched');
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  if (d.status === 'loading') { el.replaceChildren(mk('p', 'jz-sched-empty', 'Loading the schedule…')); return; }
+  if (d.status !== 'ok') { el.replaceChildren(mk('p', 'jz-sched-empty', 'The schedule appears after the next nightly update.')); return; }
+  const team = window.jzFocus(), now = Date.now();
+  const rows = d.data.filter((r) => r.Team === team).map((r) => ({ ...r, when: window.jzETtoDate(r.Date, r.StartET) }))
+    .filter((r) => r.when.getTime() + 3 * 3600e3 > now);
+  if (!rows.length) { el.replaceChildren(mk('p', 'jz-sched-empty', `No upcoming games found for the ${window.jzShort(team)}.`)); return; }
+  const home = rows.filter((r) => r.Site === 'Home').length;
+  const sum = mk('div', 'jz-sched-sum');
+  sum.append(mk('span', 'jz-pill', `${rows.length} games left`), mk('span', 'jz-pill jz-pill-muted', `${home} home`), mk('span', 'jz-pill jz-pill-muted', `${rows.length - home} away`));
+  const dayKey = (dt) => dt.getFullYear() * 10000 + (dt.getMonth() + 1) * 100 + dt.getDate();
+  const dayNum = (r) => Date.UTC(...r.Date.split('-').map((x, i) => +x - (i === 1 ? 1 : 0)));
+  const today = dayKey(new Date()), tomorrow = dayKey(new Date(now + 864e5));
+  const fDate = new Intl.DateTimeFormat([], { weekday: 'short', month: 'short', day: 'numeric' });
+  const fTime = new Intl.DateTimeFormat([], { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+  const fMonth = new Intl.DateTimeFormat([], { month: 'long', year: 'numeric' });
+  const list = mk('div', 'jz-sched-list');
+  const shown = window.jz.schedAll ? rows : rows.slice(0, 10);
+  let lastMonth = '';
+  shown.forEach((r, i) => {
+    const mo = fMonth.format(r.when);
+    if (mo !== lastMonth) { list.append(mk('div', 'jz-sched-month', mo)); lastMonth = mo; }
+    const row = mk('div', 'jz-sched-row' + (i === 0 ? ' jz-next' : ''));
+    const dt = mk('div', 'jz-sched-date');
+    if (i === 0) dt.append(mk('span', 'jz-sched-next', 'Next game'));
+    const k = dayKey(r.when);
+    dt.append(mk('b', null, k === today ? 'Today' : k === tomorrow ? 'Tomorrow' : fDate.format(r.when)));
+    const prev = rows[rows.indexOf(r) - 1];
+    if (prev && dayNum(r) - dayNum(prev) === 864e5) dt.append(mk('span', 'jz-sched-tag', 'Back-to-back'));
+    const site = mk('span', 'jz-sched-site ' + (r.Site === 'Home' ? 'jz-home' : 'jz-away'), r.Site);
+    const opp = mk('div', 'jz-sched-opp');
+    const w = window.jzMatchVal(r.Opponent, 'W'), l = window.jzMatchVal(r.Opponent, 'L');
+    opp.append(mk('span', 'jz-sched-vs', r.Site === 'Home' ? 'vs.' : '@'), mk('span', null, r.Opponent));
+    if (w && l && w.v != null) opp.append(mk('span', 'jz-sched-rec', `${w.v}–${l.v}`));
+    const tm = mk('div', 'jz-sched-time', r.StartET ? fTime.format(r.when) : 'Time TBD');
+    row.append(dt, site, opp, tm);
+    list.append(row);
+  });
+  const parts = [sum, list];
+  const tw = window.jzMatchVal(team, 'W'), tl = window.jzMatchVal(team, 'L');
+  if (tw && tl && tw.v != null) {
+    const expected = 82 - (+tw.v + +tl.v);
+    if (rows.length < expected - 1) parts.push(mk('p', 'jz-sched-note', `The schedule data has ${rows.length} of the ${window.jzShort(team)}' ${expected} remaining games.`));
+  }
+  if (rows.length > 10) {
+    const more = mk('button', 'jz-more', window.jz.schedAll ? 'Show next 10 only ▴' : `Show all ${rows.length} games ▾`);
+    more.type = 'button';
+    more.setAttribute('aria-expanded', window.jz.schedAll ? 'true' : 'false');
+    more.addEventListener('click', () => { window.jz.schedAll = !window.jz.schedAll; dash.draw('sched'); });
+    parts.push(more);
+  }
+  el.replaceChildren(...parts);
+});
 </script>
 
 <script>dashBoot();</script>
