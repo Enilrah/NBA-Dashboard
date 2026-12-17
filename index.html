@@ -565,6 +565,14 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
 </style>
  
 <div class="jz">
+  <section class="jz-focusbar" id="focus-team" aria-label="Focus team">
+    <div class="jz-focus-l">
+      <div class="jz-eyebrow">Focus team</div>
+      <p class="jz-sub">Every tab follows this team: the header, team stats, league comparisons and the matchup.</p>
+    </div>
+    <select class="dash-select jz-focus-sel" id="jz-focus" data-draw="focussel" data-source="leaguevals" aria-label="Focus team"></select>
+  </section>
+ 
   <header class="jz-hero" id="summary" data-embeddable>
     <div>
       <div class="jz-eyebrow">2026–27 regular season · <span data-draw="tf" data-field="Conference">—</span> Conference · <span data-draw="tf" data-field="Division">—</span> Division</div>
@@ -609,13 +617,6 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
   </div>
  
   <section class="jz-tab" id="team" role="tabpanel" aria-labelledby="tab-team">
-  <section class="jz-focusbar" id="focus-team" aria-label="Focus team">
-    <div class="jz-focus-l">
-      <div class="jz-eyebrow">Focus team</div>
-      <p class="jz-sub">Every tab follows this team: the header, team stats, league comparisons and the matchup.</p>
-    </div>
-    <select class="dash-select jz-focus-sel" id="jz-focus" data-draw="focussel" data-source="leaguevals" aria-label="Focus team"></select>
-  </section>
  
   <section class="jz-sec" id="leaders" aria-label="Team leaders" data-sec="0">
     <div class="jz-sechead">
