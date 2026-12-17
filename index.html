@@ -39,7 +39,7 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); fon
 <style>
 .jz { --jz-accent: var(--color-fg); --jz-accent-2: var(--color-fg-muted); --jz-cline: var(--color-fg-muted); display: flex; flex-direction: column; gap: calc(var(--cds-gap-xl) * 1.25); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
 .jz-eyebrow { font-size: var(--cds-font-size-caption); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
- 
+
 /* Hero */
 .jz-hero { position: relative; overflow: hidden; border-radius: calc(var(--cds-radius) * 2); padding: calc(var(--cds-pad-xl) * 1.25) var(--cds-pad-xl); background:
   radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--jz-accent) 22%, transparent) 0%, transparent 55%),
@@ -58,14 +58,14 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); fon
 .jz-wl { margin-top: var(--cds-gap-sm); height: 8px; min-width: 180px; border-radius: 99px; overflow: hidden; background: color-mix(in srgb, var(--color-fg) 10%, transparent); }
 .jz-wl-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--jz-accent), var(--jz-accent-2)); }
 @media (max-width: 640px) { .jz-hero { grid-template-columns: 1fr; } .jz-record { text-align: left; } }
- 
+
 /* Section heads */
 .jz-sechead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-md); }
 .jz-h2 { margin: var(--cds-gap-xs) 0 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: calc(var(--cds-font-size-heading) * 1.35); letter-spacing: -0.01em; }
 .jz-sub { margin: var(--cds-gap-xs) 0 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
- 
+
 .jz-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: calc(var(--cds-radius) * 1.5); padding: var(--cds-pad-lg); min-width: 0; }
- 
+
 /* Leaders */
 .jz-leaders { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
 .jz-leader { position: relative; overflow: hidden; padding: var(--cds-pad-lg); }
@@ -79,7 +79,7 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); fon
 .jz-who-txt { min-width: 0; }
 .jz-lead-name { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .jz-lead-pos { font-size: 11px; color: var(--color-fg-muted); }
- 
+
 /* Toolbar */
 .jz-toolbar { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md) var(--cds-gap-lg); align-items: center; padding: var(--cds-pad-md) var(--cds-pad-lg); border-radius: 99px; background: var(--color-panel); border: 1px solid var(--color-border-line); }
 .jz-searchbox { position: relative; flex: 1 1 200px; min-width: 160px; }
@@ -92,7 +92,7 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); fon
 .jz-seg button:focus-visible { outline: 2px solid var(--jz-accent); outline-offset: 1px; }
 .jz-ctl { display: inline-flex; align-items: center; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 @media (max-width: 640px) { .jz-toolbar { border-radius: calc(var(--cds-radius) * 1.5); } }
- 
+
 /* Bars */
 #compare { cursor: pointer; user-select: none; -webkit-user-select: none; }
 #compare select { cursor: pointer; }
@@ -118,7 +118,7 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); fon
 .jz-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 8px 12px; font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
 .jz-tip .jz-tip-sub { color: var(--cds-text-secondary); margin-top: 2px; }
 .jz-empty { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); padding: var(--cds-pad-md) 0; }
- 
+
 /* Table */
 .jz-table-card { padding: 0; overflow: hidden; }
 .jz-table-card .jz-sechead { padding: var(--cds-pad-lg) var(--cds-pad-lg) 0; }
@@ -141,7 +141,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
 .jz-table td.jz-hi { font-weight: var(--cds-font-weight-medium); }
 .jz-legend { display: flex; align-items: center; gap: var(--cds-gap-sm); font-size: 11px; color: var(--color-fg-muted); }
 .jz-legend i { display: inline-block; width: 64px; height: 8px; border-radius: 99px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--jz-accent) 40%, transparent)); border: 1px solid var(--color-border-line); }
- 
+
 /* Tabs */
 .jz-tabs { display: flex; gap: var(--cds-gap-lg); border-bottom: 1px solid var(--color-border-line); margin-bottom: calc(var(--cds-gap-lg) * -0.5); scroll-margin-top: 12px; }
 .jz-tabbtn { font: inherit; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 10px 2px; cursor: pointer; }
@@ -150,7 +150,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
 .jz-tabbtn:focus-visible { outline: 2px solid var(--jz-accent); outline-offset: 2px; border-radius: 4px; }
 .jz-tab { display: flex; flex-direction: column; gap: calc(var(--cds-gap-xl) * 1.25); }
 .jz-tab[hidden] { display: none; }
- 
+
 /* Players tab */
 .jz-pwrap { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: var(--cds-gap-lg); align-items: start; }
 @media (max-width: 760px) { .jz-pwrap { grid-template-columns: 1fr; } .jz-roster { max-height: 260px; } }
@@ -172,7 +172,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
 .jz-nav:hover { color: var(--color-fg); }
 .jz-nav:focus-visible { outline: 2px solid var(--jz-accent); outline-offset: 2px; }
 @media print { .jz-tab[hidden] { display: flex !important; } .jz-tabs, .jz-navs { display: none; } #league, #matchup { break-before: page; } }
- 
+
 /* Player view */
 .jz-player { position: relative; overflow: hidden; padding: var(--cds-pad-xl); scroll-margin-top: 16px; background:
   radial-gradient(80% 120% at 100% 0%, color-mix(in srgb, var(--jz-accent) 14%, transparent) 0%, transparent 60%), var(--color-panel); }
@@ -209,7 +209,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
 @media (prefers-reduced-motion: no-preference) {
   .jz-pt-bar > div, .jz-sh-bar > div { transition: width var(--cds-dur-slow) var(--cds-ease-out); }
 }
- 
+
 /* Team facts in the header */
 .jz-facts { grid-column: 1 / -1; display: flex; flex-direction: column; gap: var(--cds-gap-md); padding-top: var(--cds-gap-lg); border-top: 1px solid var(--color-border-line); position: relative; z-index: 1; }
 .jz-fg-h { display: flex; align-items: center; gap: var(--cds-gap-sm); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: var(--cds-font-weight-medium); color: var(--color-fg); margin-bottom: var(--cds-gap-sm); }
@@ -226,7 +226,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
 .jz-dots { display: flex; gap: 3px; align-items: center; }
 .jz-dot { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--color-bad) 70%, transparent); }
 .jz-dot.jz-w { background: var(--color-ok); }
- 
+
 /* Header: standing, did-you-know, summary tabs */
 .jz-standing { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 var(--cds-gap-md); }
 .jz-pill { display: inline-flex; align-items: baseline; gap: 4px; padding: 4px 12px; border-radius: 99px; font-size: var(--cds-font-size-caption); color: var(--color-fg); background: color-mix(in srgb, var(--jz-accent) 16%, transparent); border: 1px solid color-mix(in srgb, var(--jz-accent) 35%, transparent); }
@@ -266,7 +266,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
   .jz-fgroup:not([hidden]), .jz-dyk:not([hidden]) { animation: jz-in var(--cds-dur-slow) var(--cds-ease-out) both; }
 }
 @media print { .jz-fgroup[hidden] { display: block !important; } .jz-ftabs, .jz-dyk-ctl, .jz-dyk-dots { display: none; } }
- 
+
 /* Distinct section banners */
 .jz-tab#team { gap: calc(var(--cds-gap-xl) * 1.75); }
 .jz-sec { --jz-sec: var(--jz-accent); }
@@ -277,7 +277,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
 .jz-secnum { grid-row: span 2; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 2rem; line-height: 1; min-width: 1.6em; height: 1.6em; display: grid; place-items: center; border-radius: 12px; color: var(--color-bg); background: var(--jz-sec); font-variant-numeric: tabular-nums; }
 .jz-sec > .jz-sechead .jz-h2 { margin: 0; font-size: calc(var(--cds-font-size-heading) * 1.5); }
 .jz-sec > .jz-sechead .jz-sub { margin-top: 2px; }
- 
+
 /* Conference and league comparisons */
 .jz-fgrid { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); }
 .jz-fact-q { color: var(--color-fg-muted); opacity: 0.8; }
@@ -332,7 +332,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
 .jz-lkey svg { display: block; overflow: visible; }
 .jz-lbars .jz-lhit { fill: transparent; }
 .jz-lbars .jz-lrow.jz-on .jz-lband { opacity: 0.1; }
- 
+
 /* Matchup tab */
 .jz-opp-sel { min-width: 220px; font-size: var(--cds-font-size-body); }
 .jz-vs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--cds-gap-lg); align-items: center; margin-bottom: var(--cds-gap-xl); }
@@ -377,7 +377,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
 .jz-h2h .jz-h2h-score { font-weight: var(--cds-font-weight-medium); }
 .jz-h2h .jz-h2h-sum { display: block; grid-template-columns: none; font-weight: var(--cds-font-weight-medium); background: none; padding-left: 0; }
 .jz-h2h .jz-empty-li { display: block; color: var(--color-fg-muted); background: none; padding-left: 0; }
- 
+
 /* Player comparisons in Matchup */
 .jz-block-sub { margin: -4px 0 var(--cds-gap-md); }
 .jz-lb { display: flex; flex-direction: column; gap: 2px; }
@@ -403,6 +403,12 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
 .jz-dn-n { font-family: var(--font-anthropic-serif); font-size: 1.5rem; line-height: 1.15; }
 .jz-dn-s { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) {
+  .jz-duel-pick { flex-direction: column; align-items: stretch; }
+  .jz-duel-pick .jz-ctl { flex-direction: column; align-items: stretch; gap: 4px; width: 100%; }
+  .jz-duel-pick .jz-duel-sel { min-width: 0; width: 100%; }
+  .jz-duel-names { gap: var(--cds-gap-sm); }
+  .jz-duel-name { padding: 8px 10px; }
+  .jz-dn-n { font-size: 1.2rem; }
   .jz-lb-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "lab lab" "l r"; row-gap: 4px; column-gap: var(--cds-gap-md); padding: 10px; }
   .jz-lb-lab { grid-area: lab; text-align: center; }
   .jz-lb-l { grid-area: l; }
@@ -423,7 +429,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
   .jz-tv { font-size: 1.2rem; gap: 5px; }
   .jz-tv .jz-cmp-rk { font-size: 10px; }
 }
- 
+
 /* Definitive section banners (pinned while you scroll through a section) */
 .jz-tab { gap: calc(var(--cds-gap-xl) * 2) !important; }
 .jz-sec { --jz-sec: var(--jz-accent); position: relative; scroll-margin-top: 8px; }
@@ -461,7 +467,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
 @media (max-width: 760px) { .jz-pwrap { height: auto; } .jz-pwrap .jz-roster { max-height: 240px; } .jz-pwrap > .jz-player { overflow: visible; } .jz-pwrap .jz-player-top { position: static; } }
 @media print { .jz-pwrap { height: auto; } .jz-pwrap .jz-roster, .jz-pwrap > .jz-player { overflow: visible; max-height: none; } .jz-pwrap .jz-player-top { position: static; } }
 @media print { .jz-sec > .jz-sechead { position: static; box-shadow: none; } }
- 
+
 /* Jazz player vs. the league */
 .jz-lp-head { margin-bottom: var(--cds-gap-md); padding: 10px 14px; border-radius: var(--cds-radius); background: var(--color-bg); border: 1px solid var(--color-border-line); border-left: 6px solid var(--jz-sec); }
 .jz-lp { display: flex; flex-direction: column; gap: 2px; overflow-x: auto; }
@@ -481,12 +487,12 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
 .jz-lp-lead b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
 .jz-lp-note { margin-top: var(--cds-gap-md); }
 @media (prefers-reduced-motion: no-preference) { .jz-lp-bar > i { transition: width var(--cds-dur-slow) var(--cds-ease-out); } }
- 
+
 /* Focus team picker */
 .jz-focusbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cds-gap-md) var(--cds-gap-xl); padding: var(--cds-pad-lg) var(--cds-pad-xl); border-radius: calc(var(--cds-radius) * 1.5); background: color-mix(in srgb, var(--jz-accent) 14%, var(--color-panel)); border: 2px solid color-mix(in srgb, var(--jz-accent) 55%, var(--color-border-line)); }
 .jz-focus-l .jz-sub { margin: 2px 0 0; }
 .jz-focus-sel { min-width: 280px; font-size: 1.1rem; padding-top: 8px; padding-bottom: 8px; }
- 
+
 /* Collapsible sections */
 .jz-sec > .jz-sechead { gap: var(--cds-gap-md); }
 .jz-collapse { flex: none; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-fg); background: var(--color-bg); border: 0; border-radius: 99px; padding: 6px 12px; cursor: pointer; margin-left: auto; }
@@ -506,7 +512,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
 .jz-ca-btn:hover { color: var(--color-fg); }
 .jz-ca-btn:focus-visible { outline: 2px solid var(--jz-accent); outline-offset: 2px; }
 @media print { .jz-collapse, .jz-collapse-all { display: none; } .jz-sec.jz-collapsed > :not(.jz-sechead) { display: revert !important; } }
- 
+
 /* Clearer sections and striped rows */
 .jz-tabs { border-bottom: 0; gap: var(--cds-gap-sm); padding: 4px; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: calc(var(--cds-radius) * 1.5); margin-bottom: 0; }
 .jz-tabbtn { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; border: 0; margin: 0; padding: 10px 16px; border-radius: var(--cds-radius); }
@@ -549,13 +555,13 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
   .jz-pt-bar > div, .jz-sh-bar > div { transition: width 500ms var(--cds-ease-out); }
   @keyframes jz-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 }
- 
+
 .jz-notes { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .jz-notes summary { cursor: pointer; }
 .jz-notes dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: var(--cds-gap-sm) 0 0; }
 .jz-notes dt { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
 .jz-notes dd { margin: 0; }
- 
+
 @media (prefers-reduced-motion: no-preference) {
   .jz-leader { transition: transform var(--cds-dur-slow) var(--cds-ease-out), border-color var(--cds-dur-slow) var(--cds-ease-out); }
   .jz-leader:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--jz-accent) 45%, var(--color-border-line)); }
@@ -563,7 +569,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
 }
 @media print { .jz-tablewrap { max-height: none; overflow: visible; } .jz-toolbar { display: none; } }
 </style>
- 
+
 <div class="jz">
   <section class="jz-focusbar" id="focus-team" aria-label="Focus team">
     <div class="jz-focus-l">
@@ -572,7 +578,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
     </div>
     <select class="dash-select jz-focus-sel" id="jz-focus" data-draw="focussel" data-source="leaguevals" aria-label="Focus team"></select>
   </section>
- 
+
   <header class="jz-hero" id="summary" data-embeddable>
     <div>
       <div class="jz-eyebrow">2026–27 regular season · <span data-draw="tf" data-field="Conference">—</span> Conference · <span data-draw="tf" data-field="Division">—</span> Division</div>
@@ -603,9 +609,9 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
       <div class="jz-wl" data-draw="wlbar" data-source="leaguevals"></div>
       <div class="jz-rec-meta"><b data-draw="winpct" class="dash-skeleton">—</b> win rate</div>
     </div>
- 
+
   </header>
- 
+
   <div class="jz-tabs" role="tablist" aria-label="Views" id="tabs">
     <button type="button" class="jz-tabbtn" role="tab" id="tab-team" data-tab="team" aria-selected="true" aria-controls="team"><span class="jz-tab-t" data-draw="fname">—</span><span class="jz-tab-d">Team stats and player profiles</span></button>
     <button type="button" class="jz-tabbtn" role="tab" id="tab-league" data-tab="league" aria-selected="false" aria-controls="league" tabindex="-1"><span class="jz-tab-t"><span data-draw="fshort">—</span> vs. League</span><span class="jz-tab-d">Conference and NBA comparisons</span></button>
@@ -615,9 +621,9 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
     <button type="button" class="jz-ca-btn" data-collapse-all="1">Collapse all sections</button>
     <button type="button" class="jz-ca-btn" data-collapse-all="0">Expand all</button>
   </div>
- 
+
   <section class="jz-tab" id="team" role="tabpanel" aria-labelledby="tab-team">
- 
+
   <section class="jz-sec" id="leaders" aria-label="Team leaders" data-sec="0">
     <div class="jz-sechead">
       <div>
@@ -637,7 +643,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
       <div class="jz-card jz-leader" id="lead-3p" data-embeddable><div class="jz-lab">3-point %</div><div class="jz-lead dash-skeleton" data-draw="leader" data-stat="3P_pct">—</div></div>
     </div>
   </section>
- 
+
   <section class="jz-card jz-sec" id="profiles" data-embeddable data-sec="1">
       <div class="jz-sechead">
         <div>
@@ -666,7 +672,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
       </div>
       <div class="jz-navs"><button type="button" class="jz-nav" data-dir="-1" aria-label="Previous player">‹ Prev</button><button type="button" class="jz-nav" data-dir="1" aria-label="Next player">Next ›</button></div>
     </div>
- 
+
     <div class="jz-block">
       <div class="jz-block-h">Production per game</div>
     <div class="jz-ptiles">
@@ -677,9 +683,9 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
       <div class="jz-pt"><div class="jz-lab">Blocks</div><div class="jz-pt-val" data-draw="pstat" data-stat="BLK">—</div><div class="jz-pt-bar" data-draw="pbar" data-stat="BLK"></div><div class="jz-pt-rank" data-draw="prank" data-stat="BLK">—</div></div>
       <div class="jz-pt"><div class="jz-lab">Minutes</div><div class="jz-pt-val" data-draw="pstat" data-stat="MP">—</div><div class="jz-pt-bar" data-draw="pbar" data-stat="MP"></div><div class="jz-pt-rank" data-draw="prank" data-stat="MP">—</div></div>
     </div>
- 
+
     </div>
- 
+
     <div class="jz-pcols">
       <div class="jz-block">
         <div class="jz-block-h">Shooting</div>
@@ -703,7 +709,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
   </section>
     </div>
   </section>
- 
+
   <section id="filters" class="jz-toolbar" aria-label="Filters">
     <label class="jz-searchbox">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
@@ -724,7 +730,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
       </select>
     </label>
   </section>
- 
+
   <section class="jz-card jz-sec" id="compare" data-embeddable data-sec="2">
     <div class="jz-sechead">
       <div>
@@ -753,7 +759,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
       </div>
     <div class="jz-bars dash-skeleton" data-draw="bars" data-source="players"></div>
   </section>
- 
+
   <section class="jz-card jz-table-card jz-sec" id="table" data-embeddable data-sec="3">
     <div class="jz-sechead">
       <div>
@@ -800,7 +806,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
       </table>
     </div>
   </section>
- 
+
   <details class="jz-notes" id="glossary">
     <summary>What the columns mean</summary>
     <dl>
@@ -852,7 +858,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
       <div class="jz-llegend"><span><i class="jz-ldot jz-ldot-j"></i><span data-draw="fname">—</span></span><span><i class="jz-ldot jz-ldot-w"></i><span data-draw="lconfname" data-which="own">—</span></span><span><i class="jz-ldot jz-ldot-e"></i><span data-draw="lconfname" data-which="other">—</span></span></div>
       <div class="jz-lbars" data-draw="lbars" data-source="leaguevals compare"></div>
     </section>
- 
+
     <section class="jz-card jz-sec" id="player-vs-league" data-embeddable data-sec="1">
       <div class="jz-sechead">
         <div>
@@ -973,7 +979,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
       </div>
       <p class="jz-sub jz-lp-note">Green: top quarter of the league; red: bottom quarter. For turnovers, fewer ranks higher. Percentages need a minimum of attempts a game: 3 shots for FG% and effective FG%, 2 threes for 3P%, 1.5 free throws for FT%. "Position" groups guards, forwards and centers.</p>
     </section>
- 
+
     <section class="jz-card jz-sec" id="league-compare" data-embeddable data-sec="2">
       <div class="jz-sechead">
         <div>
@@ -1016,7 +1022,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
     </div>
     </section>
   </section>
- 
+
   <section class="jz-tab" id="matchup" role="tabpanel" aria-labelledby="tab-matchup" hidden>
     <section class="jz-card jz-sec" id="matchup-card" data-embeddable data-sec="0">
       <div class="jz-sechead">
@@ -1102,7 +1108,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
           </div>
         </div>
     </section>
- 
+
     <section class="jz-card jz-sec" id="leader-battle" data-embeddable data-sec="1">
       <div class="jz-sechead">
         <div>
@@ -1146,7 +1152,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
           </div>
         </div>
     </section>
- 
+
     <section class="jz-card jz-sec" id="player-duel" data-embeddable data-sec="2">
       <div class="jz-sechead">
         <div>
@@ -1158,11 +1164,11 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
         <button type="button" class="jz-collapse" aria-expanded="true" aria-label="Collapse this section"><span class="jz-collapse-ic" aria-hidden="true">▾</span><span class="jz-collapse-t jz-ct-c">Collapse</span><span class="jz-collapse-t jz-ct-e">Expand</span></button>
       </div>
       <div class="jz-duel-pick">
-          <label class="jz-ctl"><span data-draw="fshort">—</span> player
-            <select class="dash-select jz-duel-sel" id="jz-pj" data-draw="pjazz" data-source="players" aria-label="Jazz player"></select>
+          <label class="jz-ctl"><span><span data-draw="fshort">—</span> player</span>
+            <select class="dash-select jz-duel-sel" id="jz-pj" data-draw="pjazz" data-source="players"></select>
           </label>
-          <label class="jz-ctl">Opponent player
-            <select class="dash-select jz-duel-sel" id="jz-po" data-draw="popp" data-source="players" aria-label="Opponent player"></select>
+          <label class="jz-ctl"><span><span data-draw="mshort" data-side="opp">—</span> player</span>
+            <select class="dash-select jz-duel-sel" id="jz-po" data-draw="popp" data-source="players"></select>
           </label>
         </div>
         <div class="jz-duel-names">
@@ -1237,7 +1243,7 @@ th[aria-sort="descending"] .jz-sort, th[aria-sort="ascending"] .jz-sort { color:
           </div>
         </div>
     </section>
- 
+
     <section class="jz-card jz-sec" id="matchup-notes" data-embeddable data-sec="3">
       <div class="jz-sechead">
         <div>
@@ -1443,7 +1449,7 @@ dash.calc('lpcompare', {
   },
 });
 </script>
- 
+
 <script>
 // Hero
 function jzMarked(el, attrs, text) {
@@ -1654,7 +1660,7 @@ dash.draw('cmpbar', (el) => {
   el.setAttribute('aria-label', `${window.jzShort(row.Team)} ${window.jzFmt(row.Metric, row.Value)}, conference average ${window.jzFmt(row.Metric, row.ConfAvg)}, other conference average ${window.jzFmt(row.Metric, row.OtherAvg)}, NBA average ${window.jzFmt(row.Metric, row.NBAAvg)}`);
   el.setAttribute('role', 'img');
 });
- 
+
 // Matchup tab
 window.jzLowerBetter = { OppPTS: true, DRtg: true };
 window.jzSideTeam = (side) => {
@@ -1692,6 +1698,7 @@ dash.draw('opp', (sel) => {
   sel.onchange = () => { window.jz.opp = sel.value; window.jz.po = null; window.jzDrawMatchup(); };
 });
 dash.draw('mname', (el) => { el.textContent = window.jzSideTeam(el.getAttribute('data-side')); });
+dash.draw('mshort', (el) => { el.textContent = window.jzShort(window.jzSideTeam(el.getAttribute('data-side'))); });
 dash.draw('mv', (el) => {
   const team = window.jzSideTeam(el.getAttribute('data-side')), f = el.getAttribute('data-field');
   const got = window.jzMatchVal(team, f);
@@ -1886,7 +1893,7 @@ dash.draw('pdbar', (el) => {
 });
 window.jzDuelDraws = ['pjazz', 'popp', 'pdname', 'pdsub', 'pdv', 'pdbar'];
 window.jzDrawDuel = () => { for (const n of window.jzDuelDraws) dash.draw(n); };
-window.jzMatchDraws = ['opp', 'mname', 'mv', 'tv', 'tbar', 'h2h', 'lb', 'pjazz', 'popp', 'pdname', 'pdsub', 'pdv', 'pdbar'];
+window.jzMatchDraws = ['opp', 'mname', 'mshort', 'mv', 'tv', 'tbar', 'h2h', 'lb', 'pjazz', 'popp', 'pdname', 'pdsub', 'pdv', 'pdbar'];
 window.jzDrawMatchup = () => { for (const n of window.jzMatchDraws) dash.draw(n); };
 dash.draw('focussel', (sel) => {
   const d = dash.data('leaguevals');
@@ -1911,7 +1918,7 @@ window.jzSetFocus = (team) => {
   const names = new Set(Array.from(document.querySelectorAll('[data-draw]')).map((e) => e.getAttribute('data-draw')));
   for (const n of names) dash.draw(n);
 };
- 
+
 // Jazz player vs. the league
 window.jzLpPick = () => {
   const d = window.jzP();
@@ -1986,7 +1993,7 @@ dash.draw('lplead', (el) => {
   el.replaceChildren(b, document.createTextNode(' '), window.jzLpMark(row, 'Leader', row.Leader), document.createTextNode(` (${row.LeaderTeam})`));
 });
 window.jzLpDraws = ['lpsel', 'lpname', 'lpsub', 'lpc', 'lprank', 'lpbar', 'lplead'];
- 
+
 // League tab: every team on one stat
 window.jzLabel = { WinPct: 'Win %', ConfPct: 'Win % vs. own conference', HomePct: 'Home win %', AwayPct: 'Road win %', L10W: 'Wins in last 10', PTS: 'Points scored', OppPTS: 'Points allowed', ORtg: 'Offensive rating', DRtg: 'Defensive rating', Pace: 'Pace' };
 dash.draw('lbars', (el) => {
@@ -2080,7 +2087,7 @@ dash.draw('wlbar', (el) => {
   el.append(f);
 });
 </script>
- 
+
 <script>
 // Leader cards
 dash.draw('leader', (el) => {
@@ -2116,7 +2123,7 @@ dash.draw('leader', (el) => {
   el.replaceChildren(val, who);
 });
 </script>
- 
+
 <script>
 // Bar chart
 window.jzStatLabel = {
@@ -2211,7 +2218,7 @@ dash.draw('bars', (el) => {
     .on('mouseleave', function () { tip.hidden = true; d3.select(this.parentNode).classed('jz-on', false); });
 });
 </script>
- 
+
 <script>
 // Table
 dash.draw('rows', (el) => {
@@ -2282,7 +2289,7 @@ dash.draw('rows', (el) => {
   }
 });
 </script>
- 
+
 <script>
 // Player view
 window.jzGroupOrder = { G: 0, F: 1, C: 2 };
@@ -2393,7 +2400,7 @@ dash.draw('prank', (el) => {
 });
 window.jzPlayerDraws = ['roster', 'pstat', 'pinit', 'pposname', 'pbar', 'pshbar', 'prank'];
 </script>
- 
+
 <script>
 // Controls
 (function () {
@@ -2645,8 +2652,7 @@ window.jzPlayerDraws = ['roster', 'pstat', 'pinit', 'pposname', 'pbar', 'pshbar'
   }
 })();
 </script>
- 
+
 <script>dashBoot();</script>
 </body>
 </html>
- 
