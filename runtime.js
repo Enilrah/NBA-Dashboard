@@ -5,18 +5,19 @@
     players: { url: 'data/all_players.csv', format: 'csv' },
     league: { url: 'data/league.csv', format: 'csv' },
     games: { url: 'data/games.csv', format: 'csv' },
+    schedule: { url: 'data/schedule.csv', format: 'csv' },
   };
   const state = {};          // dataset id -> { status, data, columns, message }
   const calcs = {};          // calc id -> { inputs, fn }
   const calcCache = {};      // calc id -> result
   const draws = new Map();   // drawing name -> fn
   const onDataFns = [];
-
+ 
   for (const id of Object.keys(SOURCES)) state[id] = { status: 'loading', data: [], columns: [] };
-
+ 
   const dash = {
     colors: ['#4f6bed', '#e0912f', '#2f9e74', '#c4508a', '#7c5cd6', '#2b9bc4', '#b9772e', '#5d6b7a'],
-
+ 
     data(id) {
       if (state[id]) {
         const s = state[id];
@@ -37,9 +38,9 @@
       }
       return { status: 'missing', data: [] };
     },
-
+ 
     calc(id, def) { calcs[id] = def; },
-
+ 
     draw(name, fn) {
       if (typeof fn === 'function') { draws.set(name, fn); return; }
       const f = draws.get(name);
@@ -48,21 +49,21 @@
         try { f(el); } catch (e) { console.error('draw ' + name, e); }
       }
     },
-
+ 
     onData(fn) { onDataFns.push(fn); try { fn(); } catch (e) { console.error(e); } },
-
+ 
     setLink(name) {
       try { history.replaceState(null, '', '#' + name); } catch (e) { /* ignore */ }
     },
   };
-
+ 
   function drawAll() {
     for (const fn of onDataFns) { try { fn(); } catch (e) { console.error(e); } }
     for (const name of draws.keys()) dash.draw(name);
     // Clear any loading placeholders left behind.
     for (const el of document.querySelectorAll('.dash-skeleton')) el.classList.remove('dash-skeleton');
   }
-
+ 
   async function load() {
     await Promise.all(Object.entries(SOURCES).map(async ([id, src]) => {
       try {
@@ -89,10 +90,11 @@
       }
     } catch (e) { /* no meta file yet */ }
   }
-
+ 
   let t = null;
   window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(drawAll, 200); });
-
+ 
   window.dash = dash;
   window.dashBoot = load;
 })();
+ 
